@@ -51,6 +51,7 @@ INSTALLED_APPS = [
 
     "home", 
     "accounts", 
+    "assessments",
 ]
 
 MIDDLEWARE = [
