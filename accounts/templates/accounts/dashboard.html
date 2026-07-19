@@ -10,6 +10,7 @@
     >
 
     <title>Risk Dashboard</title>
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
 </head>
 
 <body>
@@ -28,7 +29,7 @@
             <form
                 method="post"
                 action="{% url 'accounts:logout' %}"
-                style="display: inline;"
+                class="logout-form"
             >
                 {% csrf_token %}
 
@@ -40,63 +41,65 @@
     </header>
 
     <main>
-        <section>
-            <h2>Welcome, {{ user.username }}</h2>
+        <section class="dashboard-layout">
+            <section class="dashboard-card">
+                <h2>Welcome, {{ user.username }}</h2>
 
-            <p>
-                Use this dashboard to review your digital footprint
-                assessments and security recommendations.
-            </p>
-        </section>
-
-        <section>
-            <h2>Start a new assessment</h2>
-
-            <a href="{% url 'assessments:create' %}">
-                Assess an identifier
-            </a>
-        </section>
-
-        <section>
-            <h2>Latest risk score</h2>
-
-            {% if latest_assessment %}
                 <p>
-                    {{ latest_assessment.risk_score }}/10
-                    —
-                    {{ latest_assessment.get_risk_level_display }}
+                    Use this dashboard to review your digital footprint
+                    assessments and security recommendations.
                 </p>
-            {% else %}
-                <p>
-                    No assessments have been completed.
-                </p>
-            {% endif %}
-        </section>
+            </section>
 
-        <section>
-            <h2>Assessment history</h2>
+            <section class="dashboard-card">
+                <h2>Start a new assessment</h2>
 
-            {% if assessments %}
-                <ul>
-                    {% for assessment in assessments %}
-                        <li>
-                            <a
-                                href="{% url 'assessments:result' assessment.id %}"
-                            >
-                                {{ assessment.identifier }}
-                                —
-                                {{ assessment.risk_score }}/10
-                                —
-                                {{ assessment.created_at|date:"d M Y H:i" }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <p>
-                    Your previous assessments will appear here.
-                </p>
-            {% endif %}
+                <a class="button-link" href="{% url 'assessments:create' %}">
+                    Assess an identifier
+                </a>
+            </section>
+
+            <section class="dashboard-card">
+                <h2>Latest risk score</h2>
+
+                {% if latest_assessment %}
+                    <p>
+                        {{ latest_assessment.risk_score }}/10
+                        —
+                        {{ latest_assessment.get_risk_level_display }}
+                    </p>
+                {% else %}
+                    <p>
+                        No assessments have been completed.
+                    </p>
+                {% endif %}
+            </section>
+
+            <section class="dashboard-card">
+                <h2>Assessment history</h2>
+
+                {% if assessments %}
+                    <ul>
+                        {% for assessment in assessments %}
+                            <li>
+                                <a
+                                    href="{% url 'assessments:result' assessment.id %}"
+                                >
+                                    {{ assessment.identifier }}
+                                    —
+                                    {{ assessment.risk_score }}/10
+                                    —
+                                    {{ assessment.created_at|date:"d M Y H:i" }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>
+                        Your previous assessments will appear here.
+                    </p>
+                {% endif %}
+            </section>
         </section>
     </main>
 </body>
