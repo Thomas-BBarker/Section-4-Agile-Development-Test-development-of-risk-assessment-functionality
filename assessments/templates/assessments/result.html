@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Assessment Result</title>
+</head>
+
+<body>
+    <header>
+        <h1>Assessment Result</h1>
+
+        <nav>
+            <a href="{% url 'accounts:dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'assessments:create' %}">
+                New assessment
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>
+                Risk score: {{ assessment.risk_score }}/10
+            </h2>
+
+            <p>
+                Risk level:
+                <strong>
+                    {{ assessment.get_risk_level_display }}
+                </strong>
+            </p>
+
+            <p>
+                Identifier type:
+                {{ assessment.get_identifier_type_display }}
+            </p>
+
+            <p>
+                Identifier:
+                {{ assessment.identifier }}
+            </p>
+        </section>
+
+        <section>
+            <h2>Findings</h2>
+
+            <p>
+                Known breaches:
+                {{ assessment.breach_count }}
+            </p>
+
+            <p>
+                Exposed data categories:
+                {{ assessment.exposed_data_count }}
+            </p>
+
+            <p>
+                Sensitive data exposed:
+                {% if assessment.sensitive_data_exposed %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </p>
+        </section>
+
+        <section>
+            <h2>Recommendations</h2>
+
+            <div>
+                {{ assessment.recommendations|linebreaks }}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
